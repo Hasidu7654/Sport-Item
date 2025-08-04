@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sports Item Shop</title>
+  <style>
+  
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img008.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+    }
+
+    .pulsating-button {
+      display: inline-block;
+      padding: 12px 28px;
+      font-size: 17px;
+      background: linear-gradient(90deg, #3498db 60%, #6dd5fa 100%);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      box-shadow: 0 4px 16px rgba(52,152,219,0.15);
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 8px;
+    }
+    .pulsating-button:hover {
+      background: linear-gradient(90deg, #217dbb 60%, #3498db 100%);
+      transform: scale(1.1);
+    }
+
+header {
+  background: rgba(255,255,255,0.85);
+  color: #222;
+  padding: 32px 20px 20px 20px;
+  text-align: center;
+  border-bottom: 2px solid #e1e1e1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+nav {
+  background: rgba(44, 62, 80, 0.95);
+  padding: 15px 0;
+  text-align: center;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+}
+nav a {
+  color: #ffe066;
+  text-decoration: none;
+  padding: 14px 32px;
+  margin: 0 6px;
+  font-weight: 500;
+  font-size: 17px;
+  border-radius: 20px;
+  transition: background 0.2s, color 0.2s;
+  display: inline-block;
+}
+nav a:hover {
+  background: #ffe066;
+  color: #222;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 30px 10px 10px 10px;
+  gap: 30px;
+}
+.hero {
+  text-align: center;
+  padding: 40px 10px 30px 10px;
+  background: rgba(255,255,255,0.7);
+  margin: 30px auto 20px auto;
+  border-radius: 18px;
+  max-width: 600px;
+  box-shadow: 0 4px 24px rgba(44,62,80,0.10);
+}
+.hero h1 {
+  font-size: 2.5rem;
+  color: #217dbb;
+  margin-bottom: 10px;
+}
+.hero p {
+  font-size: 1.2rem;
+  color: #444;
+  margin-bottom: 18px;
+}
+.hero a {
+  display: inline-block;
+  background: #3498db;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 17px;
+  transition: background 0.2s, color 0.2s;
+  margin-top: 8px;
+}
+.hero a:hover {
+  background: #217dbb;
+  color: #ffe066;
+}
+
+.product {
+  border: 2px solid #e1e1e1;
+  background: rgba(255,255,255,0.92);
+  width: 300px;
+  margin: 10px;
+  padding: 18px 10px 20px 10px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(44,62,80,0.10);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.product:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(44,62,80,0.18);
+}
+.product img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+}
+.product h2 {
+  color: #217dbb;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+.product p {
+  color: #444;
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+.product button {
+  background: #ffe066;
+  color: #222;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 22px;
+  font-size: 15px;
+  margin: 4px 0;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  font-weight: 500;
+}
+.product button:hover {
+  background: #217dbb;
+  color: #fff;
+}
+.product button a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+}
+.product button a:hover {
+  color: #ffe066;
+}
+
+footer {
+  background: linear-gradient(90deg, #232526 0%, #414345 100%);
+  color: #ffe066;
+  text-align: center;
+  padding: 28px 0 18px 0;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-top: 40px;
+  border-top: 2px solid #e1e1e1;
+  box-shadow: 0 -4px 24px rgba(44,62,80,0.18);
+  position: relative;
+}
+.footer-social {
+  margin-bottom: 10px;
+}
+.footer-social a {
+  display: inline-block;
+  margin: 0 10px;
+  vertical-align: middle;
+  transition: transform 0.2s, filter 0.2s;
+  filter: grayscale(60%);
+}
+.footer-social a:hover {
+  transform: scale(1.2) translateY(-2px);
+  filter: grayscale(0%) brightness(1.2);
+}
+.footer-social svg {
+  width: 28px;
+  height: 28px;
+  fill: #ffe066;
+  transition: fill 0.2s;
+}
+.footer-social a:hover svg {
+  fill: #3498db;
+}
+
+  
+  
+  
+  </style>
+</head>
+<body background="img008.jpg" >
+  <header>
+    <h1>Welcome to Sports Hub</h1>
+  </header>
+
+  <nav>
+    <a href="index.html" target="_self">Home</a>
+    <a href="1st page main 1.html" target="_self">Sport Items</a>
+    <a href="2nd page main 2.html" target="_self">About Us</a>
+    <a href="3rd page main 3.html" target="_self">Contact</a>
+    <a href="Register.html" class="pulsating-button" style="vertical-align:middle;">Register</a>
+  </nav>
+
+<div class="hero">
+  <h1>Welcome to Our Website</h1>
+  <p>Visit our website and get the sport item you want!</p>
+  <a href="1st page main 1.html">Explore Now</a>
+</div>
+
+  <main>
+    <section class="product">
+      <img src="Leather bat.jpg" alt="Leather bat">
+      <h2>Leather Bat</h2>
+      <p>High-quality leather bat for cricket enthusiasts.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+      <button class="pulsating-button"><a href="payment.html" target="_self">BUY</a></button>
+    </section>
+    <section class="product">
+      <img src="Volley ball.jpg" alt="Volleyball">
+      <h2>Volley Ball</h2>
+      <p>Durable volleyball for indoor and outdoor games.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+      <button class="pulsating-button"><a href="payment.html" target="_self">BUY</a></button>
+    </section>
+    <section class="product">
+      <img src="NETBALL.jpg" alt="Netball">
+      <h2>Netball</h2>
+      <p>Official size and weight netball for professional games.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+      <button class="pulsating-button"><a href="payment.html" target="_self">BUY</a></button>
+    </section>
+    <section class="product">
+      <img src="leather ball.jpg" alt="Leather Ball">
+      <h2>Leather Ball</h2>
+      <p>Genuine leather ball perfect for cricket matches.</p>
+      <button class="add-cart-btn">Add to Cart</button>
+      <button class="pulsating-button"><a href="payment.html" target="_self">BUY</a></button>
+    </section>
+  </main>
+  
+  <footer>
+  <script>
+    // Add to Cart button handler
+    document.addEventListener('DOMContentLoaded', function() {
+      var cartBtns = document.querySelectorAll('.add-cart-btn');
+      cartBtns.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          alert('Cart successful!');
+        });
+      });
+    });
+  </script>
+    <div class="footer-social">
+      <a href="https://facebook.com" target="_blank" title="Facebook" aria-label="Facebook">
+        <svg viewBox="0 0 32 32"><path d="M29 0h-26c-1.7 0-3 1.3-3 3v26c0 1.7 1.3 3 3 3h13v-12h-4v-5h4v-4c0-4.1 2.5-6.3 6.1-6.3 1.7 0 3.2 0.1 3.6 0.2v4.2h-2.5c-2 0-2.4 1-2.4 2.3v3h5l-1 5h-4v12h7c1.7 0 3-1.3 3-3v-26c0-1.7-1.3-3-3-3z"/></svg>
+      </a>
+      <a href="https://twitter.com" target="_blank" title="Twitter" aria-label="Twitter">
+        <svg viewBox="0 0 32 32"><path d="M32 6.1a13.1 13.1 0 0 1-3.8 1.1 6.6 6.6 0 0 0 2.9-3.6 13.2 13.2 0 0 1-4.2 1.6 6.6 6.6 0 0 0-11.2 6c-5.5-0.3-10.3-2.9-13.5-6.8a6.6 6.6 0 0 0 2 8.8 6.6 6.6 0 0 1-3-0.8v0.1a6.6 6.6 0 0 0 5.3 6.5 6.6 6.6 0 0 1-3 0.1 6.6 6.6 0 0 0 6.2 4.6 13.3 13.3 0 0 1-8.2 2.8c-0.5 0-1 0-1.5-0.1a18.8 18.8 0 0 0 10.2 3c12.2 0 18.9-10.1 18.9-18.9 0-0.3 0-0.5 0-0.8a13.5 13.5 0 0 0 3.3-3.4z"/></svg>
+      </a>
+      <a href="https://instagram.com" target="_blank" title="Instagram" aria-label="Instagram">
+        <svg viewBox="0 0 32 32"><path d="M16 7.3a8.7 8.7 0 1 0 0 17.4 8.7 8.7 0 0 0 0-17.4zm0 14.3a5.6 5.6 0 1 1 0-11.2 5.6 5.6 0 0 1 0 11.2zm10.7-14.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm5.6 2c-0.1-2.1-0.6-3.9-2.2-5.5s-3.4-2.1-5.5-2.2c-2.2-0.1-8.7-0.1-10.9 0-2.1 0.1-3.9 0.6-5.5 2.2s-2.1 3.4-2.2 5.5c-0.1 2.2-0.1 8.7 0 10.9 0.1 2.1 0.6 3.9 2.2 5.5s3.4 2.1 5.5 2.2c2.2 0.1 8.7 0.1 10.9 0 2.1-0.1 3.9-0.6 5.5-2.2s2.1-3.4 2.2-5.5c0.1-2.2 0.1-8.7 0-10.9zm-2.5 13.2a5.4 5.4 0 0 1-3.1 3.1c-2.1 0.8-7.1 0.6-9.7 0.6s-7.6 0.2-9.7-0.6a5.4 5.4 0 0 1-3.1-3.1c-0.8-2.1-0.6-7.1-0.6-9.7s-0.2-7.6 0.6-9.7a5.4 5.4 0 0 1 3.1-3.1c2.1-0.8 7.1-0.6 9.7-0.6s7.6-0.2 9.7 0.6a5.4 5.4 0 0 1 3.1 3.1c0.8 2.1 0.6 7.1 0.6 9.7s0.2 7.6-0.6 9.7z"/></svg>
+      </a>
+    </div>
+    <p>&copy; 2024 Sports Item Shop. All rights reserved.</p>
+  </footer>
+ 
+</body>
+</html>
+
+

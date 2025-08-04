@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Support</title>
+    <style>
+        nav {
+            background: rgba(44, 62, 80, 0.95);
+            padding: 15px 0;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+        nav a {
+            color: #ffe066;
+            text-decoration: none;
+            padding: 14px 32px;
+            margin: 0 6px;
+            font-weight: 500;
+            font-size: 17px;
+            border-radius: 20px;
+            transition: background 0.2s, color 0.2s;
+            display: inline-block;
+        }
+        nav a:hover {
+            background: #ffe066;
+            color: #222;
+        }
+        @media (max-width: 600px) {
+            nav a {
+                padding: 10px 10px;
+                font-size: 15px;
+            }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img008.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: rgba(255,255,255,0.85);
+            color: #222;
+            padding: 32px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 2px solid #e1e1e1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+        footer {
+            background-color: black;
+            padding: 10px;
+            text-align: center;
+            color: yellow;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        .container {
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 32px 10px 0 10px;
+            gap: 32px;
+            min-height: 0;
+        }
+        .form-container {
+            flex-basis: 370px;
+            min-width: 320px;
+            max-width: 420px;
+            background: rgba(4, 207, 200, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(44,62,80,0.18);
+            backdrop-filter: blur(10px) saturate(160%);
+            border: 1.5px solid rgba(255,255,255,0.25);
+            padding: 36px 28px 28px 28px;
+            margin: 0;
+            animation: heroFadeIn 1.2s cubic-bezier(.4,1.4,.6,1) 0.2s both;
+        }
+        @keyframes heroFadeIn {
+            0% { opacity: 0; transform: translateY(-40px) scale(0.98); }
+            100% { opacity: 1; transform: none; }
+        }
+        .form-container h2 {
+            font-size: 1.6rem;
+            color: #062d44;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 5px;
+            color: #055b68;
+            font-weight: 500;
+        }
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: rgba(255,255,255,0.7);
+        }
+        .form-container input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .form-container input[type="button"] {
+            background: #ffe066;
+            color: #222;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 26px;
+            font-size: 16px;
+            margin: 6px 0;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(52,152,219,0.08);
+        }
+        .form-container input[type="button"]:hover {
+            background: #217dbb;
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(52,152,219,0.18);
+        }
+        .content {
+            flex-basis: 700px;
+            min-width: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .content img {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            max-height: 400px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(44,62,80,0.12);
+        }
+
+        .fade-img {
+            position: absolute;
+            left: 0; top: 0; right: 0; bottom: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            border-radius: 18px;
+        }
+        #image1 {
+            opacity: 1;
+        }
+        @media (max-width: 1000px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+            }
+            .content, .form-container {
+                max-width: 98vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+      <a href="index.html" target="_self">Home</a>
+      <a href="1st page main 1.html" target="_self">Sport Items</a>
+      <a href="2nd page main 2.html" target="_self">About Us</a>
+      <a href="3rd page main 3.html" target="_self">Contact</a>
+      <a href="Register.html" class="pulsating-button" style="vertical-align:middle; background:#ffe066; color:#222;">Register</a>
+    </nav>
+    <div style="height:70px;"></div>
+    <header>
+        <h1>Your Payment</h1>
+    </header>
+    <style>
+        .laibleName{
+            font-size: 25px;
+        }
+    </style>
+    
+    <div class="container" >
+        <div class="form-container">
+            <h2>Support Paymment Form</h2>
+            <form id="paymentForm" action="#" method="POST" novalidate>
+                <div id="formError" style="color:#ffe066; background:#c0392b; padding:8px 12px; border-radius:8px; margin-bottom:14px; display:none; font-weight:600;"></div>
+                <label for="pay-name" class="laibleName">Name:</label><br>
+                <input type="text" id="pay-name" name="name" style="width: 300px; height: 30px;"><br>
+                <label for="pay-card" class="laibleName">Card number:</label><br>
+                <input type="text" id="pay-card" name="card" maxlength="19"><br>
+                <label for="pay-expiry" class="laibleName">Expair Date:</label><br>
+                <input type="text" id="pay-expiry" name="expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" autocomplete="cc-exp"><br>
+                <label for="pay-cvc" class="laibleName">3 digit code:</label><br>
+                <input type="text" id="pay-cvc" name="cvc" maxlength="3"><br><br><br>
+                <input type="button" value="Buy" onclick="validatePaymentForm()" style="padding: 10px; font-size: 20px; border-radius: 15px; width: 100px;">
+            </form>
+        </div>
+        <div class="content">
+            <img id="image1" src="img01.jpg" alt="Image 1" class="fade-img">
+            <img id="image2" src="img02.jpg" alt="Image 2" class="fade-img">
+            <img id="image3" src="img04.jpg" alt="Image 3" class="fade-img">
+            <img id="image4" src="img06.jpg" alt="Image 4" class="fade-img">
+           
+            
+            
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              const images = document.querySelectorAll('.fade-img');
+              let currentImageIndex = 0;
+              function fadeImages() {
+                  images[currentImageIndex].style.opacity = '0'; 
+                  currentImageIndex = (currentImageIndex + 1) % images.length;
+                  images[currentImageIndex].style.opacity = '1'; 
+              }
+              setInterval(fadeImages, 3000); 
+            });
+
+            function formatExpiry(input) {
+                let value = input.value.replace(/[^\d]/g, '');
+                if (value.length > 2) {
+                    value = value.slice(0,2) + '/' + value.slice(2,4);
+                }
+                input.value = value.slice(0,5);
+            }
+
+            function validatePaymentForm() {
+                var name = document.getElementById('pay-name').value.trim();
+                var card = document.getElementById('pay-card').value.replace(/\s+/g, '');
+                var expiry = document.getElementById('pay-expiry').value.trim();
+                var cvc = document.getElementById('pay-cvc').value.trim();
+                var errorDiv = document.getElementById('formError');
+                var nameRegex = /^[A-Za-z\s]{3,30}$/;
+                var cardRegex = /^\d{16}$/;
+                var expiryRegex = /^(0[1-9]|1[0-2])\/(\d{2})$/;
+                var cvcRegex = /^\d{3}$/;
+                errorDiv.style.display = 'none';
+                errorDiv.innerText = '';
+                if (!name) {
+                    errorDiv.innerText = 'Please enter your name.';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+                if (!nameRegex.test(name)) {
+                    errorDiv.innerText = 'Name must be 3-30 letters and spaces only.';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+                if (!card) {
+                    errorDiv.innerText = 'Please enter your card number.';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+                if (!cardRegex.test(card)) {
+                    errorDiv.innerText = 'Card number must be 16 digits.';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+                if (!expiry) {
+                    errorDiv.innerText = 'Please enter the expiry date.';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+                if (!expiryRegex.test(expiry)) {
+                    errorDiv.innerText = 'Expiry date must be in MM/YY format.';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+                // Check if expiry is not in the past
+                var parts = expiry.split('/');
+                if (parts.length === 2) {
+                    var month = parseInt(parts[0], 10);
+                    var year = parseInt(parts[1], 10) + 2000;
+                    var now = new Date();
+                    var expDate = new Date(year, month - 1, 1);
+                    var thisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+                    if (expDate < thisMonth) {
+                        errorDiv.innerText = 'Expiry date cannot be in the past.';
+                        errorDiv.style.display = 'block';
+                        return false;
+                    }
+                }
+                if (!cvc) {
+                    errorDiv.innerText = 'Please enter the 3 digit code.';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+                if (!cvcRegex.test(cvc)) {
+                    errorDiv.innerText = '3 digit code must be exactly 3 digits.';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+                errorDiv.style.display = 'none';
+                alert('Your order is successful!');
+                alert('Cart successful!');
+                document.getElementById('paymentForm').reset();
+                return true;
+            }
+        </script>
+    </div>
+
+    <footer style="background: linear-gradient(90deg, #232526 0%, #414345 100%); color: #ffe066; text-align: center; padding: 28px 0 18px 0; font-size: 1rem; letter-spacing: 1px; margin-top: 40px; border-top: 2px solid #e1e1e1; box-shadow: 0 -4px 24px rgba(44,62,80,0.18); position: relative;">
+      <div class="footer-social" style="margin-bottom: 10px;">
+        <a href="https://facebook.com" target="_blank" title="Facebook" aria-label="Facebook" style="display:inline-block; margin:0 10px; vertical-align:middle; transition:transform 0.2s, filter 0.2s; filter:grayscale(60%);">
+          <svg viewBox="0 0 32 32" style="width:28px; height:28px; fill:#ffe066; transition:fill 0.2s;"><path d="M29 0h-26c-1.7 0-3 1.3-3 3v26c0 1.7 1.3 3 3 3h13v-12h-4v-5h4v-4c0-4.1 2.5-6.3 6.1-6.3 1.7 0 3.2 0.1 3.6 0.2v4.2h-2.5c-2 0-2.4 1-2.4 2.3v3h5l-1 5h-4v12h7c1.7 0 3-1.3 3-3v-26c0-1.7-1.3-3-3-3z"/></svg>
+        </a>
+        <a href="https://twitter.com" target="_blank" title="Twitter" aria-label="Twitter" style="display:inline-block; margin:0 10px; vertical-align:middle; transition:transform 0.2s, filter 0.2s; filter:grayscale(60%);">
+          <svg viewBox="0 0 32 32" style="width:28px; height:28px; fill:#ffe066; transition:fill 0.2s;"><path d="M32 6.1a13.1 13.1 0 0 1-3.8 1.1 6.6 6.6 0 0 0 2.9-3.6 13.2 13.2 0 0 1-4.2 1.6 6.6 6.6 0 0 0-11.2 6c-5.5-0.3-10.3-2.9-13.5-6.8a6.6 6.6 0 0 0 2 8.8 6.6 6.6 0 0 1-3-0.8v0.1a6.6 6.6 0 0 0 5.3 6.5 6.6 6.6 0 0 1-3 0.1 6.6 6.6 0 0 0 6.2 4.6 13.3 13.3 0 0 1-8.2 2.8c-0.5 0-1 0-1.5-0.1a18.8 18.8 0 0 0 10.2 3c12.2 0 18.9-10.1 18.9-18.9 0-0.3 0-0.5 0-0.8a13.5 13.5 0 0 0 3.3-3.4z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" title="Instagram" aria-label="Instagram" style="display:inline-block; margin:0 10px; vertical-align:middle; transition:transform 0.2s, filter 0.2s; filter:grayscale(60%);">
+          <svg viewBox="0 0 32 32" style="width:28px; height:28px; fill:#ffe066; transition:fill 0.2s;"><path d="M16 7.3a8.7 8.7 0 1 0 0 17.4 8.7 8.7 0 0 0 0-17.4zm0 14.3a5.6 5.6 0 1 1 0-11.2 5.6 5.6 0 0 1 0 11.2zm10.7-14.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm5.6 2c-0.1-2.1-0.6-3.9-2.2-5.5s-3.4-2.1-5.5-2.2c-2.2-0.1-8.7-0.1-10.9 0-2.1 0.1-3.9 0.6-5.5 2.2s-2.1 3.4-2.2 5.5c-0.1 2.2-0.1 8.7 0 10.9 0.1 2.1 0.6 3.9 2.2 5.5s3.4 2.1 5.5 2.2c2.2 0.1 8.7 0.1 10.9 0 2.1-0.1 3.9-0.6 5.5-2.2s2.1-3.4 2.2-5.5c0.1-2.2 0.1-8.7 0-10.9zm-2.5 13.2a5.4 5.4 0 0 1-3.1 3.1c-2.1 0.8-7.1 0.6-9.7 0.6s-7.6 0.2-9.7-0.6a5.4 5.4 0 0 1-3.1-3.1c-0.8-2.1-0.6-7.1-0.6-9.7s-0.2-7.6 0.6-9.7a5.4 5.4 0 0 1 3.1-3.1c2.1-0.8 7.1-0.6 9.7-0.6s7.6-0.2 9.7 0.6a5.4 5.4 0 0 1 3.1 3.1c0.8 2.1 0.6 7.1 0.6 9.7s0.2 7.6-0.6 9.7z"/></svg>
+        </a>
+      </div>
+      <p>&copy; 2024 Sports Item Shop. All rights reserved.</p>
+    </footer>
+</body>
+</html>
